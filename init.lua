@@ -102,7 +102,7 @@ vim.opt.encoding = "utf-8" -- set encoding
 -- Folding: requires treesitter available at runtime; safe fallback if not
 vim.opt.foldenable = true -- enable fold yk
 vim.opt.foldmethod = "expr" -- use expression for folding
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- use treesitter for folding
+vim.opt.foldexpr = function() return vim.treesitter.foldexpr() end -- use treesitter for folding
 vim.opt.foldlevel = 99 -- start with all folds open
 
 vim.opt.splitbelow = true -- horizontal splits go below
@@ -622,7 +622,7 @@ lze.load {
           -- vim.wo.foldmethod = 'expr'
 
           -- enables treesitter based indentation
-          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          vim.bo.indentexpr = function() return require("nvim-treesitter").indentexpr() end
         end,
       })
     end,

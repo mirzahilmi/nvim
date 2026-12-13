@@ -1,7 +1,7 @@
 {
   description = "I just want to code in peace.";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/master";
   inputs.wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
   inputs.wrappers.inputs.nixpkgs.follows = "nixpkgs";
   inputs.plugins-lze = {
@@ -21,7 +21,10 @@
   in {
     packages = forAllSystems (
       system: let
-        pkgs = import nixpkgs {inherit system;};
+        pkgs = import nixpkgs {
+          inherit system;
+          config.allowUnfreePredicate = package: builtins.elem (nixpkgs.lib.getName package) ["git-conflict.nvim"];
+        };
       in {
         neovim = (wrapper {}).config.wrap {inherit pkgs;};
         default = self.packages.${system}.neovim;
