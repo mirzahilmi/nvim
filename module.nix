@@ -70,6 +70,7 @@ inputs: {
       git-conflict-nvim
       gitsigns-nvim
       go-nvim
+      goto-preview
       highlight-undo-nvim
       hover-nvim
       indent-o-matic

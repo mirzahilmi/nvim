@@ -1010,6 +1010,18 @@ lze.load {
     end,
   },
   {
+    "goto-preview",
+    lazy = true,
+    keys = {
+      { "gp", desc = "goto-preview: peek the definition of the symbol under the cursor in a floating window" },
+    },
+    after = function()
+      local goto_preview = require "goto-preview"
+      goto_preview.setup {}
+      vim.keymap.set("n", "gp", goto_preview.goto_preview_definition, { desc = "goto-preview: peek the definition of the symbol under the cursor in a floating window" })
+    end,
+  },
+  {
     "fidget.nvim",
     lazy = true,
     event = "DeferredUIEnter",
