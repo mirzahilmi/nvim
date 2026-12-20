@@ -350,7 +350,7 @@ local servers = {
       },
     },
   },
-  tsgo = {
+  tsc = {
     on_attach = function(client, _) client.server_capabilities.codeActionProvider = false end,
     settings = {
       typescript = {
@@ -365,11 +365,11 @@ local servers = {
       },
     },
   },
-  -- complementary lsp with tsgo solely for better code action, remove later
-  -- when tsgo code action become better
+  -- complementary lsp with tsc solely for better code action, remove later
+  -- when tsc code action become better
   vtsls = {
     -- diagnostics have no server_capabilities switch to turn off, and neovim keeps a
-    -- separate namespace per client, so tsgo and vtsls would each report every error
+    -- separate namespace per client, so tsc and vtsls would each report every error
     handlers = {
       ["textDocument/publishDiagnostics"] = function() end,
     },
@@ -1218,7 +1218,6 @@ lze.load {
     lazy = true,
     on_plugin = "fzf-lua",
     after = function()
-      require("lze").trigger_load { "blink.cmp" }
       require("obsidian").setup {
         workspaces = {
           { name = "notes", path = "~/notes" },
@@ -1228,7 +1227,6 @@ lze.load {
           date_format = "%Y-%m-%d",
         },
         picker = { name = "fzf-lua" },
-        completion = { blink = true, min_chars = 2 },
         ui = { enable = false },
         legacy_commands = false,
       }
